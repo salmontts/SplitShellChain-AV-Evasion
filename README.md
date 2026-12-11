@@ -1,7 +1,5 @@
 # SplitShellChain — Analiza Granic Statycznej Detekcji AV
 
-## Overview
-
 **SplitShellChain** to projekt badawczy (Proof of Concept) analizujący mechanizmy działania statycznych silników antywirusowych (AV) w kontekście analizy per-plik.
 
 Projekt demonstruje ograniczenia sygnaturowej analizy statycznej: **ten sam kod PowerShell, klasyfikowany jako złośliwy w ramach pojedynczego pliku, omija detekcję statyczną po rozbiciu na sekwencyjny łańcuch fragmentów łączonych dynamicznie (dot-sourcing).** 
@@ -16,7 +14,7 @@ Eksperyment dowodzi konieczności stosowania wielowarstwowej architektury obronn
 
 Celem projektu jest usystematyzowanie wiedzy na temat granic detekcji plikowej oraz dostarczenie gotowych wniosków dla zespołów Blue Team/SOC.
 
-### Kluczowe komponenty projektu:
+### Kluczowe komponenty projektu
 1. **Automatyzacja podziału (`shellsplitter.py`):** Dedykowany parser składniowy rozbijający skrypty PowerShell na łańcuchy wykonawcze z zachowaniem spójności bloków (`try/catch`, `here-strings`, balans nawiasów klamrowych).
 2. **Empiryczna weryfikacja:** Udokumentowany test porównawczy wykazujący różnicę w reakcji silnika AV w zależności od metody dostarczenia tego samego kodu.
 3. **Modelowanie detekcji (Purple Team):** Opracowanie reguł detekcyjnych i wskaźników kompromitacji (IoC) pozwalających identyfikować technikę na poziomie logów i runtime.
@@ -44,7 +42,7 @@ Skuteczność techniki wynika z fundamentalnych ograniczeń projektowych statycz
 
 ---
 
-## 🛡️ Wektor obronny (Detection & Mitigation)
+## Wektor obronny (Detection & Mitigation)
 
 Omijanie detekcji statycznej podkreśla kluczową rolę mechanizmów kontroli w warstwie wykonawczej (runtime):
 
@@ -69,7 +67,7 @@ Skrypt `shellsplitter.py` odpowiada za parsowanie i podział kodu źródłowego:
 python shellsplitter.py -i payload.ps1 -o output --chain --runner --delay 200
 ```
 
-### Parametry konfiguracyjne:
+### Parametry konfiguracyjne
 * `--chain` — Generowanie sekwencyjnego łańcucha wywołań dot-source.
 * `--runner` — Tworzenie pliku inicjującego (entrypoint).
 * `--cleanup` — Dopisanie logiki czyszczenia poprzednich fragmentów po wykonaniu.
@@ -91,11 +89,3 @@ SplitShellChain-AV-Evasion/
     ├── keylogger.ps1             # Druga próbka testowa
     └── output/                   # Wygenerowany łańcuch wywołań
 ```
-
----
-
-## Autor
-
-**Adrian Jędrocha** (`salmontts`)  
-*Cybersecurity Researcher & Developer*  
-GitHub: [github.com/salmontts](https://github.com/salmontts)
